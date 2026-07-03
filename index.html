@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore career paths and keep job applications organized.">
+  <title>Pathfinder | Career Explorer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#profile" aria-label="Pathfinder home">
+      <span class="brand-mark">P</span>
+      <span>Pathfinder</span>
+    </a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <button class="nav-link active" data-page="profile">Profile</button>
+      <button class="nav-link" data-page="recommendations">Explore <span id="recommendation-count" class="nav-count">0</span></button>
+      <button class="nav-link" data-page="applications">Applications <span id="application-count" class="nav-count">0</span></button>
+    </nav>
+    <span id="save-status" class="save-status" aria-live="polite">Saved locally</span>
+  </header>
+
+  <main>
+    <section id="profile" class="page active" aria-labelledby="profile-title">
+      <div class="page-hero profile-hero">
+        <div>
+          <p class="eyebrow">Start with what you know</p>
+          <h1 id="profile-title">Build your career profile.</h1>
+          <p class="hero-copy">There is no single “right” path. Tell us what you bring and what matters to you—we’ll surface a few directions worth exploring.</p>
+        </div>
+        <div class="progress-card">
+          <div class="progress-ring" id="profile-ring"><span id="profile-percent">0%</span></div>
+          <div><strong>Profile strength</strong><p>More detail makes your matches more useful.</p></div>
+        </div>
+      </div>
+
+      <form id="profile-form" class="profile-form">
+        <div class="form-section-heading"><span>01</span><div><h2>The basics</h2><p>Your academic starting point and interests.</p></div></div>
+        <div class="form-grid">
+          <label class="field full"><span>Your name</span><input id="name" type="text" placeholder="e.g., Maya Johnson" autocomplete="name"></label>
+          <label class="field"><span>Degree type</span><select id="degreeType"><option value="">Choose a degree</option><option>Associate</option><option>Bachelor's</option><option>Master's</option><option>Doctorate</option><option>Certificate / Bootcamp</option><option>Other</option></select></label>
+          <label class="field"><span>Major</span><input id="major" type="text" placeholder="e.g., Information Systems"></label>
+          <label class="field full"><span>Industries of interest</span><input id="industriesOfInterest" type="text" placeholder="Technology, Healthcare, Finance"><small>Separate multiple entries with commas.</small></label>
+        </div>
+
+        <div class="form-section-heading"><span>02</span><div><h2>Your toolkit</h2><p>Include class projects, volunteer work, and lived experience too.</p></div></div>
+        <div class="form-grid">
+          <label class="field"><span>Technical skills</span><textarea id="technicalSkills" rows="3" placeholder="Excel, SQL, Figma"></textarea><small>Separate entries with commas.</small></label>
+          <label class="field"><span>Soft skills</span><textarea id="softSkills" rows="3" placeholder="Communication, Teamwork, Problem solving"></textarea><small>Separate entries with commas.</small></label>
+          <label class="field full"><span>Previous experience</span><textarea id="previousExperience" rows="3" placeholder="Marketing club social media lead, retail associate, data class project"></textarea><small>Separate distinct experiences with commas.</small></label>
+        </div>
+
+        <div class="form-section-heading"><span>03</span><div><h2>What you want</h2><p>Good work is about fit—not only qualifications.</p></div></div>
+        <div class="form-grid">
+          <label class="field"><span>Workplace values</span><textarea id="workplaceValues" rows="3" placeholder="Learning, Stability, Creativity, Social impact"></textarea><small>Separate entries with commas.</small></label>
+          <label class="field"><span>Desired locations</span><textarea id="desiredLocations" rows="3" placeholder="New York, Remote, Washington DC"></textarea><small>Separate entries with commas.</small></label>
+        </div>
+        <div class="form-actions">
+          <p><span class="privacy-dot"></span> Your information stays in this browser.</p>
+          <button class="button primary" type="submit">Save &amp; explore careers <span>→</span></button>
+        </div>
+      </form>
+    </section>
+
+    <section id="recommendations" class="page" aria-labelledby="recommendations-title">
+      <div class="page-heading">
+        <div><p class="eyebrow">Ideas, not limits</p><h1 id="recommendations-title">Career paths to explore</h1><p>These suggestions are based on the profile you shared. Treat them as starting points for your own research.</p></div>
+        <button id="refresh-recommendations" class="button secondary" type="button">↻ Refresh matches</button>
+      </div>
+      <div id="recommendation-summary" class="insight-banner"></div>
+      <div id="recommendation-list" class="recommendation-list"></div>
+      <section class="employer-section" aria-labelledby="employer-title">
+        <div class="section-title-row employer-heading">
+          <div><p class="eyebrow">Where to look</p><h2 id="employer-title">Employers to research</h2><p id="employer-intro">Organizations connected to your suggested paths and preferred locations.</p></div>
+          <span class="research-note">Examples, not current openings</span>
+        </div>
+        <div id="employer-list" class="employer-grid"></div>
+        <p class="employer-disclaimer">Employer needs and locations change. Use these as research starting points and confirm current roles on each organization’s career site.</p>
+      </section>
+      <section class="saved-section">
+        <div class="section-title-row"><div><p class="eyebrow">Your shortlist</p><h2>Saved career paths</h2></div><span id="saved-count" class="count-pill">0 saved</span></div>
+        <div id="saved-recommendations" class="saved-grid"></div>
+      </section>
+    </section>
+
+    <section id="applications" class="page" aria-labelledby="applications-title">
+      <div class="page-heading">
+        <div><p class="eyebrow">Keep the momentum</p><h1 id="applications-title">Application tracker</h1><p>Keep opportunities, follow-ups, and deadlines in one calm place.</p></div>
+        <button id="add-application" class="button primary" type="button">＋ Add opportunity</button>
+      </div>
+      <div id="application-stats" class="stats-grid"></div>
+      <div class="tracker-toolbar">
+        <label class="search-box"><span>⌕</span><input id="application-search" type="search" placeholder="Search company, role, or location"></label>
+        <label><span class="sr-only">Filter by status</span><select id="status-filter"><option value="All">All statuses</option></select></label>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Opportunity</th><th>Location</th><th>Status</th><th>Next date</th><th>Next step</th><th><span class="sr-only">Actions</span></th></tr></thead>
+          <tbody id="application-table-body"></tbody>
+        </table>
+        <div id="application-empty" class="empty-state"></div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="application-dialog">
+    <form id="application-form" method="dialog">
+      <div class="dialog-heading"><div><p class="eyebrow">Opportunity details</p><h2 id="dialog-title">Add an opportunity</h2></div><button id="close-dialog" class="icon-button" type="button" aria-label="Close">×</button></div>
+      <input id="application-id" type="hidden">
+      <div class="form-grid compact">
+        <label class="field"><span>Company name *</span><input id="company" required></label>
+        <label class="field"><span>Job title *</span><input id="roleTitle" required></label>
+        <label class="field"><span>Industry</span><input id="industry"></label>
+        <label class="field"><span>Location</span><input id="location" placeholder="City, state or Remote"></label>
+        <label class="field full"><span>Job posting URL</span><input id="jobPostUrl" type="url" placeholder="https://"></label>
+        <label class="field"><span>Application status</span><select id="status"></select></label>
+        <label class="field"><span>Contact person</span><input id="contactPerson"></label>
+        <label class="field"><span>Date saved</span><input id="dateSaved" type="date"></label>
+        <label class="field"><span>Date applied</span><input id="dateApplied" type="date"></label>
+        <label class="field"><span>Deadline</span><input id="deadline" type="date"></label>
+        <label class="field"><span>Next step</span><input id="nextStep" placeholder="Follow up next Friday"></label>
+        <label class="field full"><span>Notes</span><textarea id="notes" rows="3"></textarea></label>
+      </div>
+      <div class="dialog-actions"><button id="delete-application" class="button danger hidden" type="button">Delete</button><div class="spacer"></div><button id="cancel-dialog" class="button secondary" type="button">Cancel</button><button class="button primary" type="submit">Save opportunity</button></div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
